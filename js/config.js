@@ -2,10 +2,10 @@
  * Wedding Invitation Configuration
  * --------------------------------
  * Update couple details, event schedule, venue info, and couple photos here.
- * All three pages automatically read from this single source of truth.
+ * All pages and scrolling cards automatically read from this single source of truth.
  */
 const WEDDING_CONFIG = {
-  pageTitle: "Zunaid & Sharveen · Sadeed & Safreen — Save the Date",
+  pageTitle: "Althaj Ummar & Fathima Masood — Save the Date",
 
   introVideo: {
     enabled: true,
@@ -22,33 +22,57 @@ const WEDDING_CONFIG = {
   },
 
   couple: {
-    groomNames: ["Zunaid", "Sadeed"],
-    brideNames: ["Sharveen", "Safreen"],
+    monogram: "A&F",
+    groomNames: ["Althaj Ummar"],
+    brideNames: ["Fathima Masood"],
     pairs: [
-      { groom: "Zunaid", bride: "Sharveen" },
-      { groom: "Sadeed", bride: "Safreen" },
+      {
+        groom: "Althaj Ummar",
+        bride: "Fathima Masood",
+        groomParents: "S/o Mr. Ummar C.M & Mrs. Nejiya",
+        groomHouse: "Chamakkalayil House, Adimaly",
+        brideParents: "D/o Mr. Masood M.U & Mrs. Alima",
+        brideHouse: "Myladiyil House, Adimaly",
+      },
     ],
+    sharingHappiness: "Afra · Faizan · Fasih · Fidhan",
   },
 
   event: {
     coverHeading: "WEDDING",
     leadLine1: "together with our families",
     leadLine2: "joyfully invite you to celebrate",
-    dateFull: "Wednesday, 23 December 2026",
-    dateUppercase: "WEDNESDAY, 23 DECEMBER 2026",
-    day: "Wednesday",
-    date: "23 December 2026",
+    dateFull: "Sunday, 17 January 2027",
+    dateUppercase: "SUNDAY, 17 JANUARY 2027",
+    hijriDate: "9 Sha'ban 1448 AH",
+    hijriDateUpper: "9 SHA'BAN 1448 AH",
+    day: "Sunday",
+    date: "17 January 2027",
     time: "11:00 AM",
-    dateDots: "23 · 12 · 2026",
-    isoDateTime: "2026-12-23T11:00:00+05:30",
-    durationHours: 4,
+    receptionTime: "5:00 PM – 9:00 PM",
+    receptionStartTime: "5:00 PM",
+    dateDots: "17 · 01 · 2027",
+    isoDateTime: "2027-01-17T11:00:00+05:30",
+    durationHours: 3,
+    receptionIsoDateTime: "2027-01-17T17:00:00+05:30",
+    receptionDurationHours: 4,
   },
 
   venue: {
-    name: "Zara Convention Centre",
-    address: "Ganjimata, Kaikamba",
-    mapsUrl: "https://maps.app.goo.gl/uyACWPoVnKaNwzJo9?g_st=ic",
-    mapsEmbedUrl: "https://www.google.com/maps?q=Zara+Convention+Centre,+Ganjimata,+Kaikamba&output=embed",
+    name: "Adimaly Gramapanchayath Town Hall",
+    address: "Adimaly, Kerala",
+    mapsUrl: "https://maps.app.goo.gl/7xdaP54HF8ZoP2LR6?g_st=aw",
+    mapsEmbedUrl:
+      "https://www.google.com/maps?q=2X55%2BJFX+Adimali+Grama+Panchayath,+Adimali,+Kerala+685561&output=embed",
+    mapsLabel: "Open in Google Maps",
+  },
+
+  receptionVenue: {
+    name: "St. George Cathedral Parish Hall",
+    address: "Adimaly, Kerala",
+    mapsUrl: "https://maps.app.goo.gl/MmG9kJnvBKaV1jha8?g_st=aw",
+    mapsEmbedUrl:
+      "https://www.google.com/maps?q=2X64%2BGFF+St.George+Cathedral+Parish+Hall,+Adimali,+Kerala+685561&output=embed",
     mapsLabel: "Open in Google Maps",
   },
 
@@ -57,10 +81,9 @@ const WEDDING_CONFIG = {
       heading: "WEDDING CEREMONY",
     },
     page3: {
-      // Built from the provided venue & event details; update here when additional details are provided
-      heading: "VENUE & LOCATION",
-      subLabel: "Join us at",
-      scheduleNote: "Wednesday, 23 December 2026 · 11:00 AM",
+      heading: "WEDDING RECEPTION",
+      subLabel: "Join us to celebrate at",
+      scheduleNote: "Sunday, 17 January 2027 · 5:00 PM – 9:00 PM",
     },
   },
 
@@ -114,14 +137,15 @@ const WEDDING_CONFIG = {
   /**
    * Page 4 Onward — Scrolling Editorial Cards
    * -----------------------------------------
-   * Reuses the couple, event, and venue data above without inventing missing details.
+   * Reuses the couple, event, and venue data above.
    */
   cards: {
     cordial: {
       bismillah: "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ",
       heading: "CORDIAL INVITATION",
-      intro: "WE CORDIALLY INVITE YOUR ESTEEMED PRESENCE & BLESSINGS WITH FAMILY",
-      occasion: "ON THE AUSPICIOUS OCCASION OF THE MARRIAGE OF",
+      intro: "IN THE NAME OF ALLAH, THE MOST GRACIOUS, THE MOST MERCIFUL",
+      occasion: "TOGETHER WITH OUR FAMILIES, WE CORDIALLY INVITE YOU TO SHARE IN OUR SPECIAL DAY",
+      sharingLabel: "SHARING HAPPINESS",
     },
     scratch: {
       heading: "A SECRET FOR YOU",
@@ -134,7 +158,7 @@ const WEDDING_CONFIG = {
     },
     note: {
       heading: "A NOTE FOR YOU",
-      body: "With hearts full of love and joy, we invite you to share in the celebration of our marriage and the beginning of our forever.",
+      body: "May Allah bless their union with love, mercy and barakah. With hearts full of joy, we invite you to share in the celebration of our marriage and the beginning of our forever.",
     },
     blessing: {
       heading: "A BLESSING",
@@ -148,24 +172,19 @@ const WEDDING_CONFIG = {
       directionsLabel: "DIRECTIONS →",
       calendarLabel: "ADD TO CALENDAR",
     },
+    findUsReception: {
+      heading: "FIND US · RECEPTION",
+      openMapLabel: "Open in Maps",
+      directionsLabel: "DIRECTIONS →",
+      calendarLabel: "ADD TO CALENDAR",
+    },
     contact: {
       heading: "CONTACT",
-      phones: [
-        {
-          display: "+91 96864 84511",
-          tel: "+919686484511",
-          subtitle: "FOR ANY ENQUIRIES",
-        },
-        {
-          display: "+91 70222 60437",
-          tel: "+917022260437",
-          subtitle: "FOR ANY ENQUIRIES",
-        },
-      ],
+      phones: [],
       whatsapp: {
         title: "WhatsApp",
         subtitle: "SEND YOUR WISHES & DUAS",
-        number: "919686484511",
+        number: "",
         buttonLabel: "MESSAGE →",
       },
     },

@@ -22,6 +22,12 @@
         ...config.venue,
         addressUpper: (config.venue.address || "").toUpperCase(),
       },
+      receptionVenue: config.receptionVenue
+        ? {
+            ...config.receptionVenue,
+            addressUpper: (config.receptionVenue.address || "").toUpperCase(),
+          }
+        : undefined,
     };
 
     document.querySelectorAll("[data-bind]").forEach((el) => {
@@ -49,6 +55,11 @@
       }
     });
 
+    const monogramEl = document.querySelector(".wax-seal__monogram");
+    if (monogramEl && config.couple && config.couple.monogram) {
+      monogramEl.textContent = config.couple.monogram;
+    }
+
     const closingPairsEl = document.querySelector("[data-bind-closing-pairs]");
     if (closingPairsEl && config.couple && Array.isArray(config.couple.pairs)) {
       closingPairsEl.innerHTML = "";
@@ -65,6 +76,7 @@
       if (!Array.isArray(pairs) || pairs.length === 0) return;
 
       const isCard = container.classList.contains("cordial-names__list");
+      const isSingle = pairs.length === 1;
       container.innerHTML = "";
 
       pairs.forEach((pair, idx) => {
@@ -82,8 +94,70 @@
           container.appendChild(divider);
         }
 
+        if (isCard && isSingle && (pair.groomParents || pair.brideParents)) {
+          const groomBlock = document.createElement("div");
+          groomBlock.className = "couple-pair couple-pair--card couple-pair--person";
+
+          const groomSpan = document.createElement("span");
+          groomSpan.className = "name-item";
+          groomSpan.textContent = pair.groom;
+          groomBlock.appendChild(groomSpan);
+
+          if (pair.groomParents) {
+            const parents = document.createElement("span");
+            parents.className = "cordial-parents";
+            parents.textContent = pair.groomParents;
+            groomBlock.appendChild(parents);
+          }
+          if (pair.groomHouse) {
+            const house = document.createElement("span");
+            house.className = "cordial-house";
+            house.textContent = pair.groomHouse;
+            groomBlock.appendChild(house);
+          }
+
+          const heartDiv = document.createElement("div");
+          heartDiv.className = "cordial-heart-divider";
+          heartDiv.setAttribute("aria-hidden", "true");
+          heartDiv.innerHTML = `<span class="cordial-heart-divider__line"></span>
+            <span class="cordial-heart-divider__heart">&amp;</span>
+            <span class="cordial-heart-divider__line"></span>`;
+
+          const brideBlock = document.createElement("div");
+          brideBlock.className = "couple-pair couple-pair--card couple-pair--person";
+
+          const brideSpan = document.createElement("span");
+          brideSpan.className = "name-item";
+          brideSpan.textContent = pair.bride;
+          brideBlock.appendChild(brideSpan);
+
+          if (pair.brideParents) {
+            const parents = document.createElement("span");
+            parents.className = "cordial-parents";
+            parents.textContent = pair.brideParents;
+            brideBlock.appendChild(parents);
+          }
+          if (pair.brideHouse) {
+            const house = document.createElement("span");
+            house.className = "cordial-house";
+            house.textContent = pair.brideHouse;
+            brideBlock.appendChild(house);
+          }
+
+          container.appendChild(groomBlock);
+          container.appendChild(heartDiv);
+          container.appendChild(brideBlock);
+          return;
+        }
+
         const row = document.createElement("div");
-        row.className = isCard ? "couple-pair couple-pair--card" : "couple-pair";
+        if (isSingle) {
+          row.className = isCard
+            ? "couple-pair couple-pair--card couple-pair--stacked"
+            : "couple-pair couple-pair--stacked";
+        } else {
+          row.className = isCard ? "couple-pair couple-pair--card" : "couple-pair";
+        }
 
         const groomSpan = document.createElement("span");
         groomSpan.className = "name-item";
@@ -105,6 +179,16 @@
       });
     });
 
+    const sharingEl = document.querySelector("[data-sharing-block]");
+    if (sharingEl) {
+      const sharingNames = config.couple && config.couple.sharingHappiness;
+      if (sharingNames && sharingNames.trim()) {
+        sharingEl.hidden = false;
+      } else {
+        sharingEl.hidden = true;
+      }
+    }
+
     document.querySelectorAll("[data-bind-list]").forEach((container) => {
       const list = getNestedValue(enrichedConfig, container.getAttribute("data-bind-list"));
       if (Array.isArray(list) && list.length > 0) {
@@ -118,9 +202,15 @@
       }
     });
 
+    const contactCard = document.getElementById("card-contact");
     const contactList = document.querySelector("[data-contact-list]");
     const contactCfg = config.cards && config.cards.contact;
-    if (contactList && contactCfg) {
+    const hasPhones = contactCfg && Array.isArray(contactCfg.phones) && contactCfg.phones.length > 0;
+    const hasWhatsApp = contactCfg && contactCfg.whatsapp && contactCfg.whatsapp.number;
+    if (contactCard) {
+      contactCard.hidden = !(hasPhones || hasWhatsApp);
+    }
+    if (contactList && contactCfg && (hasPhones || hasWhatsApp)) {
       contactList.innerHTML = "";
 
       if (Array.isArray(contactCfg.phones)) {
@@ -903,45 +993,55 @@
   }
 
   function setupCalendarButton(config) {
-    const btn = document.querySelector("[data-add-calendar]");
-    if (!btn || !config.event || !config.event.isoDateTime) return;
+    const buttons = document.querySelectorAll("[data-add-calendar]");
+    if (!buttons.length || !config.event || !config.event.isoDateTime) return;
 
-    btn.addEventListener("click", () => {
-      const start = new Date(config.event.isoDateTime);
-      const hours = config.event.durationHours || 4;
-      const end = new Date(start.getTime() + hours * 3600000);
+    buttons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const mode = btn.getAttribute("data-add-calendar") || "wedding";
+        const isReception = mode === "reception" && config.receptionVenue && config.event.receptionIsoDateTime;
 
-      const toICSDate = (d) => d.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}Z$/, "Z");
+        const start = new Date(isReception ? config.event.receptionIsoDateTime : config.event.isoDateTime);
+        const hours = isReception
+          ? config.event.receptionDurationHours || 4
+          : config.event.durationHours || 3;
+        const end = new Date(start.getTime() + hours * 3600000);
 
-      const title = `${config.couple.groomNames.join(" & ")} and ${config.couple.brideNames.join(" & ")} — Wedding`;
-      const location = `${config.venue.name}, ${config.venue.address}`;
-      const description = `Wedding Ceremony\\nVenue: ${location}\\nMaps: ${config.venue.mapsUrl}`;
+        const toICSDate = (d) => d.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}Z$/, "Z");
 
-      const ics = [
-        "BEGIN:VCALENDAR",
-        "VERSION:2.0",
-        "PRODID:-//SaveTheDate//Wedding//EN",
-        "BEGIN:VEVENT",
-        `UID:wedding-${start.getTime()}@savethedate`,
-        `DTSTAMP:${toICSDate(new Date())}`,
-        `DTSTART:${toICSDate(start)}`,
-        `DTEND:${toICSDate(end)}`,
-        `SUMMARY:${title}`,
-        `LOCATION:${location}`,
-        `DESCRIPTION:${description}`,
-        "END:VEVENT",
-        "END:VCALENDAR",
-      ].join("\r\n");
+        const coupleLabel = `${config.couple.groomNames.join(" & ")} & ${config.couple.brideNames.join(" & ")}`;
+        const eventType = isReception ? "Wedding Reception" : "Wedding Ceremony";
+        const venue = isReception ? config.receptionVenue : config.venue;
+        const title = `${coupleLabel} — ${eventType}`;
+        const location = `${venue.name}, ${venue.address}`;
+        const description = `${eventType}\\nVenue: ${location}\\nMaps: ${venue.mapsUrl}`;
 
-      const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
-      const url = URL.createObjectURL(blob);
-      const link = document.createElement("a");
-      link.href = url;
-      link.download = "wedding-save-the-date.ics";
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-      setTimeout(() => URL.revokeObjectURL(url), 1000);
+        const ics = [
+          "BEGIN:VCALENDAR",
+          "VERSION:2.0",
+          "PRODID:-//SaveTheDate//Wedding//EN",
+          "BEGIN:VEVENT",
+          `UID:${mode}-${start.getTime()}@savethedate`,
+          `DTSTAMP:${toICSDate(new Date())}`,
+          `DTSTART:${toICSDate(start)}`,
+          `DTEND:${toICSDate(end)}`,
+          `SUMMARY:${title}`,
+          `LOCATION:${location}`,
+          `DESCRIPTION:${description}`,
+          "END:VEVENT",
+          "END:VCALENDAR",
+        ].join("\r\n");
+
+        const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = isReception ? "reception-save-the-date.ics" : "wedding-save-the-date.ics";
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      });
     });
   }
 
@@ -959,9 +1059,10 @@
     }
 
     btn.addEventListener("click", async () => {
+      const hijriPart = config.event.hijriDate ? ` (${config.event.hijriDate})` : "";
       const shareData = {
         title: config.pageTitle || document.title,
-        text: `${config.couple.groomNames.join(", ")} & ${config.couple.brideNames.join(", ")} — ${config.event.dateFull} at ${config.venue.name}`,
+        text: `${config.couple.groomNames.join(", ")} & ${config.couple.brideNames.join(", ")} — ${config.event.dateFull}${hijriPart} · ${config.venue.name}`,
         url: window.location.href,
       };
 
