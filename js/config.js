@@ -35,7 +35,7 @@ const WEDDING_CONFIG = {
         brideHouse: "Myladiyil House, Adimaly",
       },
     ],
-    sharingHappiness: "Afra · Faizan · Fasih · Fidhan",
+    sharingHappiness: "Beloved Family",
   },
 
   event: {
@@ -49,7 +49,7 @@ const WEDDING_CONFIG = {
     day: "Sunday",
     date: "17 January 2027",
     time: "11:00 AM",
-    receptionTime: "5:00 PM – 9:00 PM",
+    receptionTime: "5:00 PM to 9:00 PM",
     receptionStartTime: "5:00 PM",
     dateDots: "17 · 01 · 2027",
     isoDateTime: "2027-01-17T11:00:00+05:30",
@@ -82,8 +82,9 @@ const WEDDING_CONFIG = {
     },
     page3: {
       heading: "WEDDING RECEPTION",
-      subLabel: "Join us to celebrate at",
-      scheduleNote: "Sunday, 17 January 2027 · 5:00 PM – 9:00 PM",
+      subLabel: "Join us to celebrate on",
+      dateShort: "Sunday, 17th Jan 2027",
+      scheduleNote: "",
     },
   },
 
@@ -174,6 +175,7 @@ const WEDDING_CONFIG = {
     },
     findUsReception: {
       heading: "FIND US · RECEPTION",
+      subLabel: "Join us to celebrate on Sunday, 17th Jan 2027, 5:00 PM to 9:00 PM",
       openMapLabel: "Open in Maps",
       directionsLabel: "DIRECTIONS →",
       calendarLabel: "ADD TO CALENDAR",

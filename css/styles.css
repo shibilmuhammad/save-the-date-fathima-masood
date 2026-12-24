@@ -998,12 +998,14 @@ html.has-motion [data-couple-stage="card"] .couple-pair--person:last-of-type .co
   opacity: var(--p-pair-2, 1);
 }
 
-html.has-motion [data-couple-stage="card"] .cordial-sharing {
+html.has-motion .cordial-sharing {
   opacity: var(--p-late, 1);
+  transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.78s;
 }
 
 .invite-card[hidden],
-.cordial-sharing[hidden] {
+.cordial-sharing[hidden],
+.page[hidden] {
   display: none;
 }
 
@@ -1141,7 +1143,21 @@ html.has-motion [data-couple-stage="card"] .cordial-sharing {
   font-weight: 500;
   font-size: clamp(1.05rem, 3.5vw, 1.2rem);
   color: var(--burgundy-soft);
+  margin-bottom: clamp(4px, 0.9svh, 8px);
+}
+
+.venue-date-line {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(1.12rem, 3.8vw, 1.32rem);
+  color: var(--ink);
   margin-bottom: clamp(8px, 1.4svh, 12px);
+}
+
+.page--venue .event-time {
+  font-size: clamp(1.62rem, 6.2vw, 2.08rem);
+  margin-bottom: clamp(14px, 2.4svh, 22px);
 }
 
 .venue-hero-name {
@@ -2073,6 +2089,17 @@ html.has-motion .btn-closing-share svg {
 }
 
 /* Card 6: Find Us */
+.find-us-sublabel {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(0.98rem, 3.2vw, 1.08rem);
+  line-height: 1.5;
+  color: var(--burgundy);
+  max-width: 92%;
+  margin-bottom: 10px;
+}
+
 .find-us-venue {
   font-family: var(--font-serif);
   font-style: italic;
@@ -2519,5 +2546,217 @@ html.has-motion .countdown-tile:nth-child(4) {
   100% {
     transform: translateY(0);
     opacity: 1;
+  }
+}
+
+/* ==========================================================================
+   Viewport-Triggered Entrance Choreography (.is-in-view)
+   Smooth staggered transitions play once each section reaches the viewport.
+   ========================================================================== */
+html.has-motion .page:not(.page--cover) .arch-path {
+  transition: stroke-dashoffset 1.35s cubic-bezier(0.22, 1, 0.36, 1) 0.05s;
+}
+
+html.has-motion .page:not(.page--cover) .arch-path--inner {
+  transition-delay: 0.2s;
+}
+
+html.has-motion .page:not(.page--cover) .floral-corner {
+  transition:
+    opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 1.05s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html.has-motion .page:not(.page--cover).is-in-view .floral-corner--top-right {
+  transition-delay: 0.08s;
+}
+
+html.has-motion .page:not(.page--cover).is-in-view .floral-corner--bottom-left {
+  transition-delay: 0.16s;
+}
+
+html.has-motion .page:not(.page--cover).is-in-view .floral-corner--bottom-right {
+  transition-delay: 0.24s;
+}
+
+html.has-motion .page:not(.page--cover) .crest {
+  transition:
+    opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.08s,
+    transform 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.08s;
+}
+
+html.has-motion .page:not(.page--cover) .crest-divider,
+html.has-motion .page:not(.page--cover) .diamond-flourish,
+html.has-motion .invite-card .card-ornament,
+html.has-motion .invite-card .closing-rule {
+  transition:
+    opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.12s,
+    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.12s;
+}
+
+html.has-motion .reveal-card {
+  transition:
+    opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html.has-motion .page:not(.page--cover) [data-anim="blur-up"],
+html.has-motion .invite-card [data-anim="blur-up"] {
+  transition:
+    opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.18s,
+    transform 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.18s,
+    filter 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.18s;
+}
+
+html.has-motion .page:not(.page--cover) [data-anim="date-gold"],
+html.has-motion .invite-card [data-anim="date-gold"] {
+  transition:
+    opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.28s,
+    transform 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.28s;
+}
+
+html.has-motion .page:not(.page--cover) [data-anim="shimmer-word"] {
+  transition:
+    opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.36s,
+    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.36s;
+}
+
+html.has-motion .page:not(.page--cover) [data-anim="venue-underline"],
+html.has-motion .invite-card [data-anim="venue-underline"] {
+  transition:
+    opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.38s,
+    transform 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.38s;
+}
+
+html.has-motion .page:not(.page--cover) [data-anim="venue-underline"]::after,
+html.has-motion .invite-card [data-anim="venue-underline"]::after {
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.56s;
+}
+
+html.has-motion .page:not(.page--cover) [data-anim="label-up"],
+html.has-motion .invite-card [data-anim="label-up"] {
+  transition:
+    opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.44s,
+    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.44s;
+}
+
+html.has-motion .page:not(.page--cover) [data-anim="lines"] .line-item,
+html.has-motion .invite-card [data-anim="lines"] .line-item {
+  transition:
+    opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: calc(var(--line-i, 0) * 140ms + 260ms);
+}
+
+html.has-motion .page:not(.page--cover) [data-anim="lines"]:not(:has(.line-item)),
+html.has-motion .invite-card [data-anim="lines"]:not(:has(.line-item)) {
+  transition:
+    opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.28s,
+    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.28s;
+}
+
+html.has-motion [data-anim="arabic-fade"] {
+  transition: opacity 1.05s cubic-bezier(0.22, 1, 0.36, 1) 0.14s;
+}
+
+html.has-motion .note-quote-mark {
+  transition:
+    opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.22s,
+    transform 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.22s;
+}
+
+html.has-motion .map-frame,
+html.has-motion .scratch-box {
+  transition:
+    opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.3s,
+    transform 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.3s,
+    filter 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.3s;
+}
+
+html.has-motion .page:not(.page--cover) .maps-link,
+html.has-motion .page:not(.page--cover) .maps-cta,
+html.has-motion .find-us-actions .btn-burgundy,
+html.has-motion .find-us-actions .btn-outline,
+html.has-motion .btn-closing-share {
+  transition:
+    opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.56s,
+    translate 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.56s,
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    transform 0.2s ease;
+}
+
+html.has-motion .find-us-actions .btn-outline {
+  transition-delay: 0.66s, 0.66s, 0s, 0s, 0s;
+}
+
+html.has-motion .page:not(.page--cover) .couple-photo {
+  transition:
+    opacity 1.15s cubic-bezier(0.22, 1, 0.36, 1) 0.34s,
+    filter 1.15s cubic-bezier(0.22, 1, 0.36, 1) 0.34s,
+    transform 1.15s cubic-bezier(0.22, 1, 0.36, 1) 0.34s;
+}
+
+html.has-motion .countdown-tile {
+  transition:
+    opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html.has-motion .countdown-tile:nth-child(1) { transition-delay: 0.16s; }
+html.has-motion .countdown-tile:nth-child(2) { transition-delay: 0.26s; }
+html.has-motion .countdown-tile:nth-child(3) { transition-delay: 0.36s; }
+html.has-motion .countdown-tile:nth-child(4) { transition-delay: 0.46s; }
+
+html.has-motion .wax-seal {
+  transition:
+    opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.1s,
+    transform 0.85s cubic-bezier(0.34, 1.56, 0.64, 1) 0.1s;
+}
+
+/* Cordial card couple reveal choreographed with golden dust particle assembly */
+html.has-motion [data-couple-stage="card"] .couple-pair .name-item,
+html.has-motion [data-couple-stage="card"] .couple-pair .cordial-parents,
+html.has-motion [data-couple-stage="card"] .couple-pair .cordial-house {
+  transition:
+    opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html.has-motion [data-couple-stage="card"] .couple-pair--person:first-of-type .name-item { transition-delay: 0.05s; }
+html.has-motion [data-couple-stage="card"] .couple-pair--person:first-of-type .cordial-parents { transition-delay: 0.22s; }
+html.has-motion [data-couple-stage="card"] .couple-pair--person:first-of-type .cordial-house { transition-delay: 0.32s; }
+html.has-motion [data-couple-stage="card"] .cordial-heart-divider {
+  transition:
+    opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.38s,
+    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.38s;
+}
+html.has-motion [data-couple-stage="card"] .couple-pair--person:last-of-type .name-item { transition-delay: 0.45s; }
+html.has-motion [data-couple-stage="card"] .couple-pair--person:last-of-type .cordial-parents { transition-delay: 0.62s; }
+html.has-motion [data-couple-stage="card"] .couple-pair--person:last-of-type .cordial-house { transition-delay: 0.72s; }
+
+html.has-motion [data-couple-stage="card"] .cordial-sharing {
+  transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.85s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.has-motion .page:not(.page--cover) .arch-path,
+  html.has-motion .page:not(.page--cover) .floral-corner,
+  html.has-motion .page:not(.page--cover) .crest,
+  html.has-motion .reveal-card,
+  html.has-motion [data-anim],
+  html.has-motion [data-anim] .line-item,
+  html.has-motion .map-frame,
+  html.has-motion .scratch-box,
+  html.has-motion .countdown-tile,
+  html.has-motion .wax-seal,
+  html.has-motion [data-couple-stage="card"] .couple-pair .name-item,
+  html.has-motion [data-couple-stage="card"] .couple-pair .cordial-parents,
+  html.has-motion [data-couple-stage="card"] .couple-pair .cordial-house,
+  html.has-motion [data-couple-stage="card"] .cordial-heart-divider,
+  html.has-motion [data-couple-stage="card"] .cordial-sharing {
+    transition: none;
   }
 }
