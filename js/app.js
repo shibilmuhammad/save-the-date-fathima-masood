@@ -883,6 +883,146 @@
     requestAnimationFrame(tick);
   }
 
+  function initArchHearts() {
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      return;
+    }
+
+    const canvas = document.querySelector("[data-arch-hearts]");
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    const heartColors = ["#fce4ec", "#f8bbd0", "#f48fb1", "#f6e3c1", "#eed192"];
+    const moteColors = ["rgba(246, 226, 178,", "rgba(232, 199, 131,", "rgba(255, 243, 224,"];
+
+    const hearts = Array.from({ length: 14 }, (_, i) => ({
+      x: 0.1 + Math.random() * 0.8,
+      y: Math.random(),
+      size: 4.5 + (i % 4) * 2.2,
+      vy: 0.000045 + Math.random() * 0.000045,
+      vx: (Math.random() - 0.5) * 0.000018,
+      swayPhase: Math.random() * Math.PI * 2,
+      alpha: 0.24 + Math.random() * 0.26,
+      color: heartColors[i % heartColors.length],
+    }));
+
+    const motes = Array.from({ length: 16 }, (_, i) => ({
+      x: 0.12 + Math.random() * 0.76,
+      y: Math.random(),
+      r: 0.9 + (i % 3) * 0.65,
+      vy: 0.000028 + Math.random() * 0.000032,
+      phase: Math.random() * Math.PI * 2,
+      color: moteColors[i % moteColors.length],
+    }));
+
+    function resize() {
+      const rect = canvas.getBoundingClientRect();
+      if (rect.width === 0 || rect.height === 0) return;
+      canvas.width = Math.round(rect.width);
+      canvas.height = Math.round(rect.height);
+    }
+
+    function drawHeart(x, y, s, color, alpha) {
+      ctx.save();
+      ctx.globalAlpha = alpha;
+      ctx.fillStyle = color;
+      ctx.translate(x, y);
+      ctx.scale(s / 10, s / 10);
+      ctx.beginPath();
+      ctx.moveTo(0, -1.5);
+      ctx.bezierCurveTo(-1.2, -5.2, -6.2, -4.6, -6.2, -0.4);
+      ctx.bezierCurveTo(-6.2, 3.4, -1.6, 6.4, 0, 8.4);
+      ctx.bezierCurveTo(1.6, 6.4, 6.2, 3.4, 6.2, -0.4);
+      ctx.bezierCurveTo(6.2, -4.6, 1.2, -5.2, 0, -1.5);
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+    }
+
+    let inView = false;
+    let rafRunning = false;
+    let lastTime = performance.now();
+
+    function tick(now) {
+      if (!inView || document.hidden || document.body.classList.contains("is-intro-active")) {
+        rafRunning = false;
+        return;
+      }
+
+      if (canvas.width === 0 || canvas.height === 0) resize();
+      const dt = Math.min(now - lastTime, 64);
+      lastTime = now;
+
+      const w = canvas.width;
+      const h = canvas.height;
+      ctx.clearRect(0, 0, w, h);
+
+      // Soft twinkling gold bokeh motes drifting upward
+      for (let i = 0; i < motes.length; i++) {
+        const m = motes[i];
+        m.y -= m.vy * dt;
+        m.phase += 0.0022 * dt;
+        if (m.y < -0.04) {
+          m.y = 1.04;
+          m.x = 0.12 + Math.random() * 0.76;
+        }
+        const twinkle = 0.4 + 0.6 * (0.5 + 0.5 * Math.sin(m.phase));
+        ctx.fillStyle = `${m.color} ${(0.36 * twinkle).toFixed(3)})`;
+        ctx.beginPath();
+        ctx.arc(m.x * w, m.y * h, m.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Delicate blush-pink & champagne-gold hearts floating upward
+      for (let i = 0; i < hearts.length; i++) {
+        const p = hearts[i];
+        p.y -= p.vy * dt;
+        p.swayPhase += 0.0012 * dt;
+        p.x += (p.vx + Math.sin(p.swayPhase) * 0.000014) * dt;
+        if (p.y < -0.06) {
+          p.y = 1.04;
+          p.x = 0.12 + Math.random() * 0.76;
+        }
+        if (p.x < 0.05) p.x = 0.92;
+        if (p.x > 0.95) p.x = 0.08;
+        drawHeart(p.x * w, p.y * h, p.size, p.color, p.alpha);
+      }
+
+      requestAnimationFrame(tick);
+    }
+
+    function startLoop() {
+      if (rafRunning) return;
+      rafRunning = true;
+      lastTime = performance.now();
+      resize();
+      requestAnimationFrame(tick);
+    }
+
+    window.addEventListener("resize", resize, { passive: true });
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden && inView) startLoop();
+    });
+
+    const section = canvas.closest(".page") || canvas;
+    if ("IntersectionObserver" in window) {
+      const obs = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            inView = entry.isIntersecting;
+            if (inView) startLoop();
+          });
+        },
+        { threshold: 0.05 }
+      );
+      obs.observe(section);
+    } else {
+      inView = true;
+      startLoop();
+    }
+  }
+
   function setupScratchCard() {
     const box = document.querySelector("[data-scratch-box]");
     const canvas = document.querySelector("[data-scratch-canvas]");
@@ -1432,5 +1572,6 @@
     setupScrollInteractions();
     setupScratchCard();
     initPetals();
+    initArchHearts();
   });
 })();

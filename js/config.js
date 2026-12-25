@@ -158,8 +158,6 @@ const WEDDING_CONFIG = {
       caption: "...until the celebration begins",
     },
     portrait: {
-      bismillah: "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ",
-      eyebrow: "SAVE THE DATE",
       eventType: "Nikkah & Reception",
       dateLine: "Sunday, 17 January 2027",
       hijriLine: "9 Sha'ban 1448 AH",
