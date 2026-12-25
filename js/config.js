@@ -157,6 +157,15 @@ const WEDDING_CONFIG = {
       heading: "COUNTING DOWN",
       caption: "...until the celebration begins",
     },
+    portrait: {
+      bismillah: "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ",
+      eyebrow: "SAVE THE DATE",
+      eventType: "Nikkah & Reception",
+      dateLine: "Sunday, 17 January 2027",
+      hijriLine: "9 Sha'ban 1448 AH",
+      src: "assets/media/couple-portrait.webp",
+      alt: "Portrait of Althaj Ummar and Fathima Masood",
+    },
     note: {
       heading: "A NOTE FOR YOU",
       body: "May Allah bless their union with love, mercy and barakah. With hearts full of joy, we invite you to share in the celebration of our marriage and the beginning of our forever.",

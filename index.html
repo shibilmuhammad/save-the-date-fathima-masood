@@ -453,6 +453,89 @@
       </section>
 
       <!-- =========================================================
+           COUPLE FEATURE PAGE (Mughal Arch + Blurred Portrait Hero)
+           ========================================================= -->
+      <section class="page page--couple-hero" id="page-couple" aria-label="Althaj Ummar and Fathima Masood">
+        <svg class="arch-clip-defs" width="0" height="0" aria-hidden="true" focusable="false">
+          <defs>
+            <clipPath id="innerArchClip" clipPathUnits="objectBoundingBox">
+              <path d="M 0.50000 0.03611 C 0.47250 0.06111, 0.40750 0.06944, 0.37500 0.09028 C 0.35750 0.10139, 0.35250 0.11528, 0.32750 0.12639 C 0.28250 0.14583, 0.19500 0.15556, 0.14750 0.19028 C 0.11250 0.21528, 0.10250 0.24722, 0.10250 0.28472 L 0.10250 0.95694 Q 0.10250 0.96528, 0.11750 0.96528 L 0.88250 0.96528 Q 0.89750 0.96528, 0.89750 0.95694 L 0.89750 0.28472 C 0.89750 0.24722, 0.88750 0.21528, 0.85250 0.19028 C 0.80500 0.15556, 0.71750 0.14583, 0.67250 0.12639 C 0.64750 0.11528, 0.64250 0.10139, 0.62500 0.09028 C 0.59250 0.06944, 0.52750 0.06111, 0.50000 0.03611 Z" />
+            </clipPath>
+          </defs>
+        </svg>
+
+        <div class="page__bg" aria-hidden="true"></div>
+
+        <!-- Portrait + warm dark scrim clipped strictly inside the inner Mughal arch -->
+        <div class="couple-arch-frame" aria-hidden="true">
+          <div class="couple-arch-frame__ambient">
+            <img
+              class="couple-arch-frame__ambient-img"
+              data-bind-src="cards.portrait.src"
+              src="assets/media/couple-portrait.webp"
+              width="760"
+              height="1140"
+              loading="lazy"
+              decoding="async"
+              alt=""
+            />
+          </div>
+          <div class="couple-arch-frame__media">
+            <img
+              class="couple-arch-frame__img"
+              data-bind-src="cards.portrait.src"
+              src="assets/media/couple-portrait.webp"
+              width="760"
+              height="1140"
+              loading="lazy"
+              decoding="async"
+              alt="Portrait of Althaj Ummar and Fathima Masood"
+            />
+          </div>
+          <div class="couple-arch-frame__scrim"></div>
+        </div>
+
+        <div class="page__arch" data-arch aria-hidden="true"></div>
+        <div class="page__florals" data-florals="couple" aria-hidden="true"></div>
+
+        <div class="page__content couple-hero-content">
+          <div class="crest couple-hero__crest" data-crest aria-hidden="true"></div>
+
+          <p class="couple-hero__bismillah" data-anim="arabic-fade" lang="ar" dir="rtl" data-bind="cards.portrait.bismillah">
+            بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ
+          </p>
+
+          <p class="couple-hero__eyebrow" data-anim="label-up" data-bind="cards.portrait.eyebrow">
+            SAVE THE DATE
+          </p>
+
+          <div class="couple-hero__names" data-anim="blur-up" aria-label="Couple">
+            <span class="couple-hero__name" data-bind="couple.groomNames.0">Althaj Ummar</span>
+            <span class="couple-hero__amp" aria-hidden="true">&amp;</span>
+            <span class="couple-hero__name" data-bind="couple.brideNames.0">Fathima Masood</span>
+          </div>
+
+          <div class="couple-hero__rule" data-anim="label-up" aria-hidden="true">
+            <span class="couple-hero__rule-line"></span>
+            <span class="couple-hero__rule-diamond"></span>
+            <span class="couple-hero__rule-line"></span>
+          </div>
+
+          <p class="couple-hero__event" data-anim="lines" data-bind="cards.portrait.eventType">
+            Nikkah &amp; Reception
+          </p>
+
+          <p class="couple-hero__date" data-anim="date-gold" data-bind="cards.portrait.dateLine">
+            Sunday, 17 January 2027
+          </p>
+
+          <p class="couple-hero__hijri" data-anim="label-up" data-bind="cards.portrait.hijriLine">
+            9 Sha'ban 1448 AH
+          </p>
+        </div>
+      </section>
+
+      <!-- =========================================================
            MAPS, BLESSINGS & CLOSING CARDS
            ========================================================= -->
       <section class="cards-flow" id="page5" aria-label="Maps, Blessings and Closing">

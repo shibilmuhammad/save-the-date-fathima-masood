@@ -2044,6 +2044,233 @@ html.has-motion .btn-closing-share svg {
   color: var(--burgundy);
 }
 
+/* ==========================================================================
+   Couple Feature Hero — Mughal Inner Arch Blurred Portrait + Gold Typography
+   ========================================================================== */
+.arch-clip-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.couple-arch-frame {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  clip-path: url(#innerArchClip);
+  -webkit-clip-path: url(#innerArchClip);
+  overflow: hidden;
+  background: #230609;
+  pointer-events: none;
+}
+
+/* Soft ambient backdrop fills the tall arch seamlessly with the photo's warm palette */
+.couple-arch-frame__ambient {
+  position: absolute;
+  inset: -24px;
+  overflow: hidden;
+}
+
+.couple-arch-frame__ambient-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+  display: block;
+  filter: blur(22px) brightness(0.5) saturate(1.1);
+  -webkit-filter: blur(22px) brightness(0.5) saturate(1.1);
+  transform: scale(1.16);
+}
+
+/* Foreground portrait at natural width (unzoomed) showing full shoulders, bouquet & hoop */
+.couple-arch-frame__media {
+  position: absolute;
+  top: 4%;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 10%, #000 66%, transparent 100%);
+  mask-image: linear-gradient(180deg, transparent 0%, #000 10%, #000 66%, transparent 100%);
+}
+
+.couple-arch-frame__img {
+  width: 82%;
+  max-width: 368px;
+  height: auto;
+  display: block;
+  filter: blur(1.4px) saturate(1.04);
+  -webkit-filter: blur(1.4px) saturate(1.04);
+  transform: scale(1.02);
+  transition: transform 1.4s cubic-bezier(0.22, 1, 0.36, 1), filter 1.1s ease;
+}
+
+html.has-motion .page--couple-hero.is-in-view .couple-arch-frame__img {
+  transform: scale(1);
+}
+
+.couple-arch-frame__scrim {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 50% 30%, rgba(28, 5, 8, 0.08) 0%, rgba(20, 3, 6, 0.52) 100%),
+    linear-gradient(
+      180deg,
+      rgba(26, 4, 8, 0.36) 0%,
+      rgba(24, 4, 8, 0.14) 26%,
+      rgba(22, 3, 6, 0.58) 54%,
+      rgba(18, 2, 5, 0.88) 76%,
+      rgba(16, 2, 4, 0.94) 100%
+    );
+}
+
+.couple-hero-content {
+  padding-top: clamp(140px, 28svh, 240px);
+  padding-bottom: clamp(58px, 10svh, 88px);
+  justify-content: flex-end;
+  max-width: 72%;
+}
+
+.couple-hero__crest {
+  margin-bottom: 6px;
+  opacity: 0.9;
+  filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.45));
+}
+
+.couple-hero__crest .crest-svg {
+  width: clamp(62px, 16vw, 74px);
+}
+
+.couple-hero__bismillah {
+  font-family: "Amiri", Georgia, serif;
+  direction: rtl;
+  font-size: clamp(1.12rem, 3.8vw, 1.32rem);
+  line-height: 1.45;
+  color: #e8c783;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.6);
+  margin-bottom: 4px;
+}
+
+.couple-hero__eyebrow {
+  font-family: var(--font-display);
+  font-size: clamp(0.54rem, 1.7vw, 0.62rem);
+  font-weight: 500;
+  letter-spacing: 0.3em;
+  text-indent: 0.3em;
+  color: rgba(246, 232, 206, 0.86);
+  text-transform: uppercase;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+  margin-bottom: clamp(10px, 1.8svh, 14px);
+}
+
+.couple-hero__names {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  margin-bottom: clamp(10px, 1.8svh, 14px);
+}
+
+.couple-hero__name {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(1.64rem, 6.2vw, 2.04rem);
+  line-height: 1.08;
+  color: #fdf5e7;
+  text-shadow:
+    0 3px 14px rgba(0, 0, 0, 0.55),
+    0 0 22px rgba(226, 186, 112, 0.2);
+  white-space: nowrap;
+}
+
+.couple-hero__amp {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(1.06rem, 3.6vw, 1.24rem);
+  line-height: 1.05;
+  color: #e4be73;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.55);
+  margin: 1px 0;
+}
+
+.couple-hero__rule {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: min(140px, 52%);
+  margin-bottom: clamp(8px, 1.5svh, 12px);
+}
+
+.couple-hero__rule-line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(232, 199, 131, 0.72));
+}
+
+.couple-hero__rule-line:last-child {
+  background: linear-gradient(90deg, rgba(232, 199, 131, 0.72), transparent);
+}
+
+.couple-hero__rule-diamond {
+  width: 5px;
+  height: 5px;
+  background: #e8c783;
+  transform: rotate(45deg);
+  flex-shrink: 0;
+  box-shadow: 0 0 8px rgba(232, 199, 131, 0.45);
+}
+
+.couple-hero__event {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(0.98rem, 3.3vw, 1.12rem);
+  color: #f6e6c6;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.58);
+  margin-bottom: 4px;
+}
+
+.couple-hero__date {
+  font-family: var(--font-display);
+  font-size: clamp(0.56rem, 1.8vw, 0.64rem);
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-indent: 0.16em;
+  color: rgba(251, 240, 220, 0.92);
+  text-transform: uppercase;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.55);
+  margin-bottom: 3px;
+}
+
+.couple-hero__hijri {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(0.8rem, 2.5vw, 0.88rem);
+  letter-spacing: 0.04em;
+  color: #e6c688;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.55);
+}
+
+html.has-motion .page--couple-hero .couple-arch-frame {
+  opacity: calc(0.15 + var(--p-early, 1) * 0.85);
+  transition: opacity 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.06s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.has-motion .page--couple-hero .couple-arch-frame,
+  html.has-motion .page--couple-hero .couple-arch-frame__img {
+    opacity: 1;
+    transform: scale(1);
+    transition: none;
+  }
+}
+
 /* Card 4: Note */
 .note-quote-mark {
   align-self: flex-start;
