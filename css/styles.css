@@ -2271,6 +2271,37 @@ html.has-motion .page--couple-hero .couple-arch-frame {
   transition: opacity 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.06s;
 }
 
+/* Full-bleed variant — remove `.is-fullbleed` from #page-couple to restore the Mughal arch clip */
+.page--couple-hero.is-fullbleed .couple-arch-frame {
+  clip-path: none;
+  -webkit-clip-path: none;
+}
+
+.page--couple-hero.is-fullbleed .page__arch {
+  display: none;
+}
+
+.page--couple-hero.is-fullbleed .couple-arch-frame__media {
+  top: 0;
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 62%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 0%, #000 62%, transparent 100%);
+}
+
+.page--couple-hero.is-fullbleed .couple-arch-frame__img {
+  width: 100%;
+  max-width: none;
+}
+
+.page--couple-hero.is-fullbleed .page__florals {
+  z-index: 3;
+}
+
+.page--couple-hero.is-fullbleed .couple-hero-content {
+  z-index: 5;
+  max-width: 84%;
+  padding-bottom: clamp(54px, 9.5svh, 84px);
+}
+
 @media (prefers-reduced-motion: reduce) {
   html.has-motion .page--couple-hero .couple-arch-frame,
   html.has-motion .page--couple-hero .couple-arch-frame__img {
