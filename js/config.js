@@ -167,6 +167,8 @@ const WEDDING_CONFIG = {
     note: {
       heading: "A NOTE FOR YOU",
       body: "May Allah bless their union with love, mercy and barakah. With hearts full of joy, we invite you to share in the celebration of our marriage and the beginning of our forever.",
+      bgSrc: "assets/media/couple-note-bg.webp",
+      bgAlt: "Althaj Ummar and Fathima Masood portrait",
     },
     blessing: {
       heading: "A BLESSING",

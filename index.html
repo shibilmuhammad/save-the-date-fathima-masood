@@ -455,7 +455,7 @@
       <!-- =========================================================
            COUPLE FEATURE PAGE (Mughal Arch + Blurred Portrait Hero)
            ========================================================= -->
-      <section class="page page--couple-hero is-fullbleed" id="page-couple" aria-label="Althaj Ummar and Fathima Masood">
+      <section class="page page--couple-hero" id="page-couple" aria-label="Althaj Ummar and Fathima Masood">
         <svg class="arch-clip-defs" width="0" height="0" aria-hidden="true" focusable="false">
           <defs>
             <clipPath id="innerArchClip" clipPathUnits="objectBoundingBox">
@@ -691,22 +691,38 @@
 
         <!-- Card 6: A Note For You -->
         <article class="invite-card invite-card--note reveal-card" id="card-note">
-          <div class="invite-card__inner">
-            <div class="card-ornament" aria-hidden="true">
-              <span class="card-ornament__line"></span>
-              <span class="card-ornament__diamond"></span>
-              <span class="card-ornament__line"></span>
+          <div class="invite-card__inner invite-card__inner--note">
+            <div class="note-card-bg" aria-hidden="true">
+              <img
+                class="note-card-bg__img"
+                data-bind-src="cards.note.bgSrc"
+                src="assets/media/couple-note-bg.webp"
+                width="760"
+                height="950"
+                loading="lazy"
+                decoding="async"
+                alt="Althaj Ummar and Fathima Masood portrait"
+              />
+              <div class="note-card-bg__scrim"></div>
             </div>
 
-            <h2 class="card-heading" data-anim="blur-up" data-bind="cards.note.heading">
-              A NOTE FOR YOU
-            </h2>
+            <div class="note-card-content">
+              <div class="card-ornament" aria-hidden="true">
+                <span class="card-ornament__line"></span>
+                <span class="card-ornament__diamond"></span>
+                <span class="card-ornament__line"></span>
+              </div>
 
-            <div class="note-quote-mark" aria-hidden="true">&ldquo;</div>
+              <h2 class="card-heading" data-anim="blur-up" data-bind="cards.note.heading">
+                A NOTE FOR YOU
+              </h2>
 
-            <p class="note-body" data-anim="lines" data-bind="cards.note.body">
-              May Allah bless their union with love, mercy and barakah. With hearts full of joy, we invite you to share in the celebration of our marriage and the beginning of our forever.
-            </p>
+              <div class="note-quote-mark" aria-hidden="true">&ldquo;</div>
+
+              <p class="note-body" data-anim="lines" data-bind="cards.note.body">
+                May Allah bless their union with love, mercy and barakah. With hearts full of joy, we invite you to share in the celebration of our marriage and the beginning of our forever.
+              </p>
+            </div>
           </div>
         </article>
 
