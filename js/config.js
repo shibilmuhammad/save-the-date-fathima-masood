@@ -148,6 +148,21 @@ const WEDDING_CONFIG = {
       occasion: "TOGETHER WITH OUR FAMILIES, WE CORDIALLY INVITE YOU TO SHARE IN OUR SPECIAL DAY",
       sharingLabel: "SHARING HAPPINESS",
     },
+    childhood: {
+      eyebrow: "A GLIMPSE INTO THE PAST",
+      heading: "Before We Met...",
+      subtitle: "Two little lives, two different stories, and a beautiful future that neither could have imagined.",
+      bride: {
+        src: "assets/media/childhood-bride.webp",
+        alt: "Childhood photograph of the bride, Fathima Masood",
+        caption: "The little girl who would one day become a beautiful bride.",
+      },
+      groom: {
+        src: "assets/media/childhood-groom.webp",
+        alt: "Childhood photograph of the groom, Althaj Ummar",
+        caption: "The little boy whose story was waiting for hers.",
+      },
+    },
     scratch: {
       heading: "A SECRET FOR YOU",
       buttonLabel: "SCRATCH TO REVEAL",
